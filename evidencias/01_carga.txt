@@ -1,0 +1,19 @@
+> python cargar_bd.py --carpeta datos --modo sqlite
+  productos_raw       13 filas cargadas
+  clientes_raw        73 filas cargadas
+  ventas_raw        1570 filas cargadas
+  Tablas limpias (productos, clientes, ventas) creadas, vacias.
+Listo -> nexusstore.db
+
+> python verificar_carga.py
+Verificacion de conteos (SELECT COUNT(*)):
+  productos_raw   real=   13  esperado=   13  OK
+  clientes_raw    real=   73  esperado=   73  OK
+  ventas_raw      real= 1570  esperado= 1570  OK
+
+Tablas limpias (deben estar vacias por ahora):
+  productos       0 filas
+  clientes        0 filas
+  ventas          0 filas
+
+Resultado: todo coincide
