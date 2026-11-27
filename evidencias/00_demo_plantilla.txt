@@ -1,0 +1,134 @@
+
+===== productos: 14 filas x 5 columnas =====
+Filas duplicadas exactas: 0
+Valores vacios por columna:
+id_producto    0
+nombre         0
+categoria      0
+costo          0
+precio         0
+
+Valores unicos de 'categoria' (10):
+categoria
+Papel          3
+ESCRITURA      2
+Electrónica    2
+Cuadernos      1
+ Cuadernos     1
+escritura      1
+Escritura      1
+Mochilas       1
+Oficina        1
+Oficina        1
+
+Valores unicos de 'costo' (13):
+costo
+24.00     2
+36.00     1
+30.00     1
+28.00     1
+35.00     1
+40.00     1
+78,00     1
+3.00      1
+160.00    1
+140.00    1
+70.00     1
+45.00     1
+8.00      1
+
+Valores unicos de 'precio' (13):
+precio
+40.00      2
+38.00      1
+52.00      1
+45.00      1
+62.00      1
+70.00      1
+105.00     1
+7.00       1
+290.00     1
+$260.00    1
+120.00     1
+85.00      1
+18.00      1
+
+===== clientes: 73 filas x 5 columnas =====
+Filas duplicadas exactas: 0
+Valores vacios por columna:
+id_cliente    0
+nombre        0
+ciudad        0
+email         3
+fecha_alta    0
+
+Valores unicos de 'ciudad' (11):
+ciudad
+Celaya          34
+Salamanca       11
+Irapuato         7
+Querétaro        6
+Celaya, Gto.     4
+León             3
+celaya           2
+irapuato         2
+CELAYA           2
+salamanca        1
+león             1
+
+===== ventas: 1621 filas x 8 columnas =====
+Filas duplicadas exactas: 47
+Valores vacios por columna:
+id_venta            0
+fecha               0
+id_cliente         54
+id_producto         0
+cantidad            0
+precio_unitario     0
+descuento          64
+canal               0
+
+Valores unicos de 'cantidad' (9):
+cantidad
+1      828
+2      412
+3      192
+4      110
+5       74
+0        2
+180      1
+-2       1
+250      1
+
+Valores unicos de 'descuento' (8):
+descuento
+0.00    1317
+0.15     115
+          64
+0.10      60
+15%       23
+10%       17
+10        13
+15        12
+
+Valores unicos de 'canal' (14):
+canal
+tienda       625
+whatsapp     246
+web          162
+Tienda        89
+TIENDA        85
+Tienda        85
+ tienda       77
+WHATSAPP      53
+WhatsApp      48
+Whatsapp      41
+web           35
+WEB           26
+Web           25
+whats app     24
+
+Resumen de ventas (cuando completes TODO 4.1): {}
+Serie mensual (cuando completes TODO 5.1): None
+
+Plantilla ejecutada. Ve completando los TODO.

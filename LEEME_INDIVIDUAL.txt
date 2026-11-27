@@ -1,0 +1,118 @@
+NexusStore BI & Operations Suite — Kit individual
+================================================
+
+Alumno:    Alumno 07
+Negocio:   Cafetería
+Ventas:    1,570 filas en ventas.csv (sucias, antes de limpiar)
+Periodo:   noviembre 2025 a octubre 2026
+
+──────────────────────────────────────────────────────────────────
+QUÉ TRAE ESTE ZIP
+──────────────────────────────────────────────────────────────────
+
+Este ZIP tiene TODO lo que necesitas para el proyecto. No tienes que
+descargar nada más.
+
+  README.md                  Guía de arranque (léelo primero)
+  cargar_bd.py               Sube tus CSV a MySQL o SQLite
+  plantilla_analisis.py      Tu guía de trabajo: perfilar → limpiar →
+                             estadística → serie de tiempo → HALLAZGO
+  schema_limpio.sql          Tablas destino con tipos y llaves
+  requirements.txt           pip install -r requirements.txt
+  datos_demo/                3 CSV de práctica para probar que todo funciona
+  datos/                     TUS 3 CSV (productos, clientes, ventas) — SUCIOS
+  LEEME_INDIVIDUAL.txt       Este archivo
+
+──────────────────────────────────────────────────────────────────
+PASO A PASO — SESIÓN 1 (LUNES 9 DE NOVIEMBRE)
+──────────────────────────────────────────────────────────────────
+
+1. DESCOMPRIME este ZIP en una carpeta. Debes quedar con algo así:
+
+     nexusstore/
+     ├── README.md
+     ├── cargar_bd.py
+     ├── plantilla_analisis.py
+     ├── schema_limpio.sql
+     ├── requirements.txt
+     ├── datos_demo/   (clientes.csv, productos.csv, ventas.csv)
+     ├── datos/         (clientes.csv, productos.csv, ventas.csv) ← TUS DATOS
+     └── LEEME_INDIVIDUAL.txt
+
+2. PRUEBA CON LOS DATOS DEMO (5 min, solo para verificar que todo funciona):
+
+     cd nexusstore
+     pip install -r requirements.txt
+     python plantilla_analisis.py
+
+     Debe correr sin errores y mostrarte el perfilado de los datos_demo.
+
+3. CARGA TUS DATOS REALES (la carpeta datos/):
+
+     python cargar_bd.py --carpeta datos --modo sqlite
+
+     Salida esperada:
+       productos_raw       13 filas cargadas
+       clientes_raw        73 filas cargadas
+       ventas_raw          1570 filas cargadas
+       Tablas limpias (productos, clientes, ventas) creadas, vacias.
+       Listo -> nexusstore.db
+
+4. PERFILA TUS DATOS:
+
+     Edita plantilla_analisis.py y cambia:
+       CARPETA_CSV = "datos_demo"
+     por:
+       CARPETA_CSV = "datos"
+
+     Vuelve a correr:
+       python plantilla_analisis.py
+
+     Anota TODOS los problemas que veas. No los arregles todavía —
+     mañana lo hacemos juntos en clase.
+
+5. ENTREGABLE DE HOY:
+
+     - Confirmación de tu negocio: Cafetería
+     - Captura de la salida de cargar_bd.py (filas por tabla)
+     - Lista de problemas detectados en el perfilado (los que veas)
+
+──────────────────────────────────────────────────────────────────
+REGLAS IMPORTANTES
+──────────────────────────────────────────────────────────────────
+
+- TUS DATOS SON TUYOS. No los compartas con otros compañeros. Aunque
+  dos tengan "Cafetería", los números son distintos (la semilla
+  sale de tu nombre + negocio). Si copias, se nota en la defensa oral.
+
+- LOS DATOS ESTÁN SUCIOS A PROPÓSITO. No hay lista de qué está mal;
+  encontrarlo es parte de la calificación (criterio 1, 20 puntos).
+
+- PUEDES USAR IA, pero el lunes 23 de noviembre defiendes tu propio
+  código en vivo frente a un cliente invitado. Si no puedes explicar
+  una línea, no cuenta.
+
+- SI PIERDES ESTE ZIP, avísame. Lo regenero en 1 minuto.
+
+- TABLAS _raw = datos originales, NO las modifiques. Limpia en Python
+  y carga en las tablas limpias (productos, clientes, ventas).
+
+──────────────────────────────────────────────────────────────────
+CALENDARIO DE LA MASTERCLASS
+──────────────────────────────────────────────────────────────────
+
+  Lun 9 nov    Kit, elección de negocio, MySQL y datos sucios
+  Jue 12 nov   Limpieza y estadística en Python
+  Vie 13 nov   Series de tiempo y primer hallazgo preliminar
+  Lun 16 nov   Arquitectura de tablas y reportes
+  Jue 19 nov   Dashboard ejecutivo
+  Vie 20 nov   Ensayo de exposición y revisión cruzada
+  Lun 23 nov   EXPOSICIÓN con cliente invitado (8–10 min + preguntas)
+  Jue 26 nov   EXAMEN (incluye decisiones de tu proyecto)
+
+──────────────────────────────────────────────────────────────────
+
+Nos vemos el lunes 9. Llega con el kit instalado y los datos cargados
+para no perder tiempo en clase.
+
+— Profesor del curso

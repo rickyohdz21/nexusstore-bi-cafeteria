@@ -1,0 +1,74 @@
+﻿id_cliente,nombre,ciudad,email,fecha_alta
+C001,Alejandro Moreno Ruiz,León,alejandro.moreno6@gmail.com,2025-04-27
+C002,Lucía Morales Reyes,Irapuato,lucia.morales68@yahoo.com.mx,25-10-25
+C003,Laura Castillo Castillo,León,laura.castillo96@yahoo.com.mx,2024-04-09
+C004,Fernanda Vázquez Guerrero,Salamanca,fernanda.vazquez35@gmail.com,2024-09-18
+C005,Gabriela Rodríguez Martínez,Celaya,gabriela.rodriguez2@yahoo.com.mx,2024-04-16
+C006,  Fernanda Castillo García,Celaya,fernanda.castillo36@outlook.com,2024-07-11
+C007,Héctor Ramírez Vázquez,Celaya,hector.ramirez99@yahoo.com.mx,2024-01-12
+C008,Raúl Pérez López,Salamanca,raul.perez77@outlook.com,2024-08-26
+C009,Sofía Gómez Pérez,Querétaro,sofia.gomez6@outlook.com,2025-07-25
+C010,Ricardo Rodríguez Rodríguez,salamanca,ricardo.rodriguez76@outlook.com,2024-08-05
+C011,Gabriela Martínez Martínez,Celaya,gabriela.martinez17@gmail.com,2025-02-03
+C012,mariana díaz jiménez,Celaya,mariana.diaz52@yahoo.com.mx,2024-11-07
+C013,Lucía Mendoza Sánchez,Celaya,lucia.mendoza6@outlook.com,2024-05-15
+C014,LUCÍA GUERRERO SÁNCHEZ,Celaya,lucia.guerrero53@gmail.com,2025-09-02
+C015,Óscar Rodríguez García,Celaya,oscar.rodriguez29@gmail.com,2 jul 2025
+C016,Lucía Ramírez García,Celaya,,2025-03-08
+C017,Pablo Torres Hernández,Irapuato,pablo.torres25@outlook.com,2025-08-03
+C018,Fernanda Ramírez Vázquez,Celaya,fernanda.ramirez70@outlook.com,2024-09-02
+C019,PABLO GONZÁLEZ DÍAZ,Salamanca,pablo.gonzalez42@yahoo.com.mx,2024-04-06
+C020,Juan García Ortiz,Querétaro,juan.garcia22@gmail.con,2025-03-29
+C021,Ana Jiménez Vázquez,Celaya,ana.jimenez26@yahoo.com.mx,2024-08-19
+C022,Jorge González Rangel,celaya,jorge.gonzalez69@yahoo.com.mx,2024-02-21
+C023,Óscar García Rodríguez  ,Celaya,oscar.garcia5@hotmail.com,2025-08-17
+C024,Raúl Reyes Sánchez,irapuato,,2024-06-28
+C025,Pablo Ruiz Martínez,Celaya,pablo.ruiz20@yahoo.com.mx,2025-03-07
+C026,Jorge Jiménez Rodríguez,irapuato,jorge.jimenez37@outlook.com,2024-02-21
+C027,Valeria Torres Pérez,Irapuato,,2024-01-06
+C028,Iván Reyes Mendoza,Salamanca,ivan.reyes65@yahoo.com.mx,2025-03-29
+C029,Fernanda Torres Castillo,Celaya,fernanda.torres23@outlook.com,2024-03-26
+C030,Óscar García Flores,Salamanca,oscar.garcia93@hotmail.com,28/03/2025
+C031,Carlos Vázquez Sánchez,Celaya,carlos.vazquez52@gmail.com,2024-06-09
+C032,Lucía Vázquez Reyes,Irapuato,lucia.vazquez76@hotmail.com,2024-05-20
+C033,Luis Moreno García,CELAYA,luis.moreno81@outlook.com,2025-08-09
+C034,Daniela Rangel Gómez,Celaya,daniela.rangel2@hotmail.com,2024-12-27
+C035,Mariana Reyes Jiménez,Salamanca,mariana.reyes50@hotmail.com,16 ene 2025
+C036,José Rangel Rodríguez,Celaya,jose.rangel67@hotmail.com,2024-08-22
+C037,Gabriela Ortiz Ortiz,"Celaya, Gto.",gabriela.ortiz72@gmail.com,2025-10-17
+C038,Paola Rodríguez Gómez,Celaya,paola.rodriguez85@yahoo.com.mx,13/10/2024
+C039,Daniela Mendoza Morales,Celaya,daniela.mendoza13@outlook.com,2025-09-18
+C040,Óscar Morales Díaz,Celaya,oscar.morales72@gmail.com,2025-09-21
+C041,Lucía Gómez Sánchez,Querétaro,lucia.gomez51@yahoo.com.mx,2024-03-13
+C042,Laura Flores Moreno,Celaya,laura.flores14@yahoo.com.mx,2024-10-05
+C043,Daniela Pérez Moreno,Salamanca,daniela.perez98@gmail.com,2025-07-14
+C044,Pablo Gómez Hernández,"Celaya, Gto.",pablo.gomez70@outlook.com,2024-02-28
+C045,Ricardo Torres González,CELAYA,ricardo.torres5@hotmail.com,2025-09-28
+C046,María Ruiz Rodríguez,Celaya,maria.ruiz68@hotmail.com,12 ene 2025
+C047,Carmen Rodríguez Reyes,Celaya,carmen.rodriguez34@outlook.com,2024-09-28
+C048,Valeria Gómez González,Querétaro,valeria.gomez95@yahoo.com.mx,2024-09-21
+C049,Fernanda Hernández García,Celaya,fernanda.hernandez15@hotmail.com,4 abr 2025
+C050,Sofía Reyes Pérez,"Celaya, Gto.",sofia.reyes80@hotmail.com,2025-04-17
+C051,Gabriela Mendoza García,Salamanca,gabriela.mendoza70@outlook.com,2025-10-20
+C052,Valeria Morales Pérez,Celaya,valeria.morales74@yahoo.com.mx,2025-04-30
+C053,Ana López Flores,Querétaro,ana.lopez60@gmail.com,2024-05-17
+C054,Luis Ramírez Ruiz,León,luis.ramirez65@outlook.com,2024-09-30
+C055,Mariana Pérez Moreno,Salamanca,mariana.perez78@hotmail.com,2025-03-24
+C056,Luis Ruiz González,Salamanca,luis.ruiz3@hotmail.com,2024-01-28
+C057,Ana Ramírez Pérez,Celaya,ana.ramirez15@outlook.com,2024-07-14
+C058,Sofía González Reyes,Irapuato,sofia.gonzalez78@yahoo.com.mx,2025-04-10
+C059,Laura Jiménez López,Celaya,laura.jimenez66@hotmail.com,2024-05-05
+C060,Gabriela Rodríguez Vázquez,Celaya,gabriela.rodriguez67@yahoo.com.mx,29 abr 2024
+C061,Sofía Rangel Rodríguez,Celaya,sofia.rangel60@gmail.com,2024-07-30
+C062,Luis Vázquez Reyes,Querétaro,luis.vazquez17@gmail.com,2025-01-08
+C063,Óscar Morales Guerrero,Celaya,oscar.morales74@outlook.com,2025-05-18
+C064,Gabriela Díaz García,Salamanca,gabriela.diaz20hotmail.com,30/07/2025
+C065,Daniela Mendoza Martínez,Celaya,daniela.mendoza11@outlook.com,2025-08-02
+C066,Carlos Martínez García,Celaya,carlos.martinez8@yahoo.com.mx,2025-01-19
+C067,Luis Ruiz Castillo,Celaya,luis.ruiz61@gmail.com,25-06-24
+C068,Carmen Morales Moreno,león,carmen.morales92@hotmail.com,18/12/2024
+C069,José Hernández González,Irapuato,jose.hernandez67@@yahoo.com.mx,30/11/2024
+C070,Alejandro González Vázquez,Celaya,alejandro.gonzalez58outlook.com,2024-07-09
+C071,Jose  Hernandez Gonzalez,Irapuato,jose.hernandez67@@yahoo.com.mx,30/11/2024
+C072,Sofia  Reyes Perez,"Celaya, Gto.",sofia.reyes80@hotmail.com,2025-04-17
+C073,Jorge  Gonzalez Rangel,celaya,jorge.gonzalez69@yahoo.com.mx,2024-02-21

@@ -1,0 +1,10 @@
+# Entorno virtual de Python
+venv/
+.venv/
+
+# Cache de Python
+__pycache__/
+*.pyc
+
+# Base de datos (se regenera con cargar_bd.py)
+*.db

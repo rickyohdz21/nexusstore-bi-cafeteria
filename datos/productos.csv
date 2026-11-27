@@ -1,0 +1,14 @@
+﻿id_producto,nombre,categoria,costo,precio
+P01,Café americano,Bebidas calientes,8.00,35.00
+P02,Capuchino,Bebidas calientes,14.00,48.00
+P03,Latte,Bebidas calientes,16.00,52.00
+P04,Frappé,Bebidas frías,28.00,68.00
+P05,Té chai,Bebidas calientes,12.00,45.00
+P06,Limonada mineral, Bebidas frías,9.00,38.00
+P07,Combo desayuno,Alimentos,"72,00",79.00
+P08,Sándwich de pollo,Alimentos ,38.00,85.00
+P09,Pan de la casa,Panadería,9.00,28.00
+P10,Rebanada de pastel,postres,22.00,65.00
+P11,Galleta artesanal,POSTRES,8.00,30.00
+P12,Café en grano 250g,Retail,95.00,$185.00
+P13,FRAPPÉ ,Bebidas frías,28.00,68.00

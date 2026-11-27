@@ -1,0 +1,15 @@
+﻿id_producto,nombre,categoria,costo,precio
+P01,Cuaderno profesional 100h,Cuadernos,36.00,38.00
+P02,Cuaderno universitario, Cuadernos,30.00,52.00
+P03,Bolígrafo azul caja 12,escritura,28.00,45.00
+P04,Lápiz HB caja 12,ESCRITURA,24.00,40.00
+P05,Marcatextos set 4,Escritura,35.00,62.00
+P06,Folder carta paq 25,Papel,40.00,70.00
+P07,Hojas blancas resma 500,Papel,"78,00",105.00
+P08,Cartulina blanca,Papel,3.00,7.00
+P09,Mochila escolar,Mochilas,160.00,290.00
+P10,Calculadora científica,Electrónica,140.00,$260.00
+P11,Memoria USB 32GB,Electrónica,70.00,120.00
+P12,Engrapadora,Oficina,45.00,85.00
+P13,Pegamento en barra,Oficina ,8.00,18.00
+P14,LÁPIZ HB CAJA 12 ,ESCRITURA,24.00,40.00
