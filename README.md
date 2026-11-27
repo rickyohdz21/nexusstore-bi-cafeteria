@@ -1,51 +1,106 @@
-# NexusStore BI — Kit de arranque (alumno)
+# NexusStore BI — Cafetería
 
-Tu proyecto es **individual**. Vas a tomar los datos de un negocio (sucios, como en la vida real), limpiarlos, analizarlos y presentar un **hallazgo** que puedas defender.
+Proyecto final individual: limpieza, análisis y hallazgo sobre un año de ventas de una cafetería (nov 2025 – oct 2026).
 
-## Qué trae este kit
+> **Hallazgo:** el Combo desayuno es lo que más vende (24.8% del ingreso) y lo que menos gana (3.6% de la utilidad). Si se sube a $89 y se saca de las promociones, la utilidad anual crece unos $5,600 (+7%).
 
-| Archivo | Para qué sirve |
+## Requisitos
+- Windows con Python 3.11 (probado con 3.11.9)
+- Internet solo para dos cosas: instalar las librerías y cargar Chart.js en el dashboard
+
+## Reproducir todo desde cero (un comando por paso)
+Corre los comandos en PowerShell, desde la carpeta del proyecto y en este orden.
+
+**0. Crear el entorno virtual e instalar las librerías**
+```powershell
+python -m venv venv
+```
+```powershell
+venv\Scripts\python -m pip install -r requirements.txt
+```
+
+**1. Cargar los CSV sucios a SQLite** (crea `nexusstore.db` con las tablas `*_raw` y las tablas limpias vacías)
+```powershell
+venv\Scripts\python cargar_bd.py --carpeta datos --modo sqlite
+```
+```powershell
+venv\Scripts\python verificar_carga.py
+```
+
+**2. Perfilar los datos sucios** (cuenta cada problema; los números están en `DECISIONES.md`)
+```powershell
+venv\Scripts\python perfilado.py
+```
+
+**3. Limpiar y cargar las tablas limpias** (valida con SQL al final)
+```powershell
+venv\Scripts\python limpieza.py
+```
+
+**4. Estadística descriptiva**
+```powershell
+venv\Scripts\python estadistica.py
+```
+
+**5. Serie de tiempo** (crea `resultados/serie_mensual.png` y `.csv`)
+```powershell
+venv\Scripts\python serie_tiempo.py
+```
+
+**6. Hallazgo** (exploración y escenarios del combo)
+```powershell
+venv\Scripts\python hallazgos.py
+```
+```powershell
+venv\Scripts\python hallazgo_combo.py
+```
+
+**7. Dashboard**: generar el JSON, levantar el servidor y abrir `http://localhost:8000/dashboard/`
+```powershell
+venv\Scripts\python generar_datos_dashboard.py
+```
+```powershell
+venv\Scripts\python -m http.server 8000
+```
+*El dashboard lee `datos.json` con `fetch`, y el navegador no lo permite si se abre el HTML con doble clic. Por eso hace falta el servidor.*
+
+**8. Extras**
+
+API (abrir `http://localhost:5000/resumen`; se detiene con Ctrl+C):
+```powershell
+venv\Scripts\python api.py
+```
+Cotización en PDF (queda en `cotizaciones/`):
+```powershell
+venv\Scripts\python cotizacion.py --cliente "Despacho Ruiz" --pedido P07:30,P01:30,P11:30 --descuento 10
+```
+
+> Si la consola marca error con los acentos, antes de los comandos corre `$env:PYTHONIOENCODING = "utf-8"`.
+
+## Qué hay en cada archivo
+| Archivo | Para qué |
 |---|---|
-| `datos/` | **Tus** CSV (te los entrega el maestro): `productos.csv`, `clientes.csv`, `ventas.csv` |
-| `datos_demo/` | Datos de práctica para probar que todo funciona |
-| `cargar_bd.py` | Sube tus CSV a MySQL (o SQLite) |
-| `schema_limpio.sql` | Tablas destino, ya con tipos y llaves |
-| `plantilla_analisis.py` | Tu guía de trabajo: perfilar → limpiar → estadística → serie de tiempo → hallazgo |
+| `datos/` | CSV originales (sucios). No se modifican |
+| `cargar_bd.py`, `schema_limpio.sql` | Kit del profesor: carga raw y tablas destino |
+| `verificar_carga.py` | Fase 1: verifica los conteos con `SELECT COUNT(*)` |
+| `perfilado.py` | Fase 2: cuenta cada problema de los datos |
+| `DECISIONES.md` | Fase 2–3: tabla de problemas y decisiones, y resumen antes → después |
+| `limpieza.py` | Fase 3: una función por tabla, carga a las tablas limpias y validación SQL |
+| `estadistica.py` | Fase 4: ingreso, utilidad y medidas por venta, categoría y canal |
+| `serie_tiempo.py` | Fase 5: serie mensual, media móvil de 3 meses y mes pico |
+| `hallazgos.py`, `hallazgo_combo.py`, `HALLAZGO.md` | Fase 6: exploración, escenarios e impacto |
+| `generar_datos_dashboard.py`, `dashboard/` | Fase 7: JSON y dashboard con Chart.js |
+| `Informe.md` | Fase 7: informe ejecutivo |
+| `api.py`, `cotizacion.py` | Fase 8: extras |
+| `GUION_EXPOSICION.md` | Fase 9: guion, preguntas difíciles y partes del código clave |
+| `evidencias/` | Salidas guardadas de cada fase y `ventas_excluidas.csv` |
+| `resultados/` | CSV y gráficas PNG del análisis |
+| `datos_limpios/` | Copia en CSV de las tablas limpias |
+| `plantilla_analisis.py`, `README_KIT_PROFESOR.md`, `LEEME_INDIVIDUAL.txt` | Archivos originales del kit |
 
-## Paso a paso (sesión 1)
-
-**1. Instala lo necesario**
-```
-pip install -r requirements.txt
-```
-
-**2. Prueba con los datos demo** (ya debe correr sin errores)
-```
-python plantilla_analisis.py
-```
-
-**3. Carga tus datos a la base**
-
-Lo más fácil, sin servidor (SQLite):
-```
-python cargar_bd.py --carpeta datos --modo sqlite
-```
-Con MySQL:
-```
-python cargar_bd.py --carpeta datos --modo mysql --usuario root --password TU_CLAVE --base nexusstore_TUNOMBRE
-```
-Debe imprimir cuántas filas cargó por tabla. Tu entregable de hoy es una **captura de esa salida** más el **nombre de tu negocio**.
-
-**4. Mira tus datos**
-
-En `plantilla_analisis.py` cambia `CARPETA_CSV = "datos_demo"` por `"datos"` y ejecútalo. Te muestra los problemas que tienen tus datos. Anótalos: tu trabajo es detectarlos todos.
-
-## Reglas del juego
-
-- Los datos están sucios **a propósito**. No hay una lista de qué está mal; encontrarlo es parte de la calificación.
-- Los formatos de fecha locales son **día/mes/año**.
-- Toda decisión de limpieza se justifica: *¿por qué eliminé esta fila y no la corregí?*
-- Puedes usar IA, pero en la exposición **defiendes tu propio código** y respondes preguntas sobre él.
-- Puedes preguntarte dudas con tus compañeros, pero cada quien entrega su propio trabajo.
-- Python es obligatorio para la parte estadística. Lo demás (backend, web, herramienta de dashboard) es libre.
-- Tablas `*_raw` = datos originales, **no las modifiques**. Limpia en Python y guarda en las tablas sin `_raw`.
+## Resultado de la limpieza
+| Tabla | Antes | Después |
+|---|---|---|
+| productos | 13 | 12 |
+| clientes | 73 | 70 |
+| ventas | 1570 | 1515 |
