@@ -1,0 +1,8 @@
+> python cotizacion.py --cliente "Despacho Ruiz y Asociados" --pedido P07:30,P01:30,P11:30 --descuento 10
+AVISO: Combo desayuno quedaria en $71.10 con el descuento, por debajo de su costo ($72.00). Se vende a perdida.
+Cotizacion COT-20261127-174957 para Despacho Ruiz y Asociados: total $3,888.00
+Guardada en cotizaciones/cotizacion_COT-20261127-174957.pdf
+
+> python cotizacion.py --cliente "Despacho Ruiz y Asociados" --pedido P07:30,P01:30,P11:30 --precio-combo 89
+Cotizacion COT-20261127-174959 para Despacho Ruiz y Asociados: total $4,620.00
+Guardada en cotizaciones/cotizacion_COT-20261127-174959.pdf
