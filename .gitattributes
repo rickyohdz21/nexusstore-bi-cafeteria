@@ -1,0 +1,4 @@
+# Archivos binarios: git no debe convertir saltos de linea (corromperia los PDF)
+*.pdf binary
+*.png binary
+*.db binary
