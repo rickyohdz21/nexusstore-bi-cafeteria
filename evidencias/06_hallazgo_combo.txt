@@ -1,0 +1,21 @@
+EVIDENCIA
+  Unidades vendidas del combo en el ano: 501
+  Precio $79.00 | costo $72.00 | ganancia por unidad sin descuento $7.00
+  % del ingreso total:  24.8%  (lugar 1 de 12)
+  % de la utilidad:     3.6%
+  Margen del combo: 7.4%  vs  resto del menu: 65.7%
+  Ventas del combo a PERDIDA (todas con descuento): 36, suman $-183.10
+
+ESCENARIOS (mismo volumen de ventas del ano)
+                           escenario  precio  costo  margen_%  utilidad_combo  cambio_vs_actual  cambio_utilidad_total_%  puede_perder_%_unidades
+                              Actual      79     72       8.9          2882.9               0.0                      0.0                      0.0
+             Sin descuentos al combo      79     72       8.9          3507.0             624.1                      0.8                     17.8
+                          Precio $85      85     72      15.3          5841.5            2958.6                      3.7                     50.6
+                          Precio $89      89     72      19.1          7813.9            4931.0                      6.1                     63.1
+         Precio $89 y sin descuentos      89     72      19.1          8517.0            5634.1                      7.0                     66.2
+                          Precio $95      95     72      24.2         10772.5            7889.6                      9.8                     73.2
+Bajar costo a $65 (proveedor/receta)      79     65      17.7          6389.9            3507.0                      4.4                     54.9
+
+Precio necesario para un margen de 30%: $102.86
+
+Guardado: resultados/hallazgo_combo_escenarios.csv y resultados/hallazgo_combo.png

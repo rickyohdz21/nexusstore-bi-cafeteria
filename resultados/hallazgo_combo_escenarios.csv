@@ -1,0 +1,8 @@
+escenario,precio,costo,margen_%,utilidad_combo,cambio_vs_actual,cambio_utilidad_total_%,puede_perder_%_unidades
+Actual,79,72,8.9,2882.9,0.0,0.0,0.0
+Sin descuentos al combo,79,72,8.9,3507.0,624.1,0.8,17.8
+Precio $85,85,72,15.3,5841.5,2958.6,3.7,50.6
+Precio $89,89,72,19.1,7813.9,4931.0,6.1,63.1
+Precio $89 y sin descuentos,89,72,19.1,8517.0,5634.1,7.0,66.2
+Precio $95,95,72,24.2,10772.5,7889.6,9.8,73.2
+Bajar costo a $65 (proveedor/receta),79,65,17.7,6389.9,3507.0,4.4,54.9
