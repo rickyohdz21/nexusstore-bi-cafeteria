@@ -1,0 +1,74 @@
+
+PRODUCTOS: 13 filas al inicio
+  - categoria corregida (espacios / mayusculas): 4 filas
+  - costo con '$' o coma decimal: 1 filas
+  - precio con '$' o coma decimal: 1 filas
+  - producto duplicado con otro id (se fusiona): 1 filas
+    remapeo de productos: {'P13': 'P04'}
+PRODUCTOS: 12 filas al final
+
+CLIENTES: 73 filas al inicio
+  - nombre corregido (espacios / mayusculas): 8 filas
+  - ciudad corregida: 10 filas
+  - cliente duplicado (mismo email, se fusiona): 3 filas
+    remapeo de clientes: {'C071': 'C064', 'C072': 'C004', 'C073': 'C068'}
+  - email vacio -> NULL: 3 filas
+  - email invalido -> NULL: 3 filas
+    invalidos: ['raul.castillo15@@yahoo.com.mx', 'carlos.ramirez3@outlook.con', 'gabriela.flores19hotmail.com']
+  - fecha_alta en formato distinto a aaaa-mm-dd (se convierte): 9 filas
+  - fecha_alta que no se pudo convertir: 0 filas
+CLIENTES: 70 filas al final
+
+VENTAS: 1570 filas al inicio
+  - ELIMINAR - fila duplicada exacta: 46 filas
+  - canal corregido: 547 filas
+  - precio_unitario con '$' o coma decimal: 196 filas
+  - descuento vacio -> 0: 67 filas
+  - descuento con '%' (15% -> 0.15): 41 filas
+  - descuento entero (15 -> 0.15): 26 filas
+  - fecha en formato distinto a aaaa-mm-dd (se convierte dia/mes/ano): 461 filas
+  - ELIMINAR - fecha que no se pudo leer: 0 filas
+  - fecha con ano 2027 -> 2026: 2 filas
+  - ELIMINAR - fecha fuera del periodo (1900-01-01): 2 filas
+  - ELIMINAR - cantidad 0: 2 filas
+  - ELIMINAR - cantidad negativa: 1 filas
+  - ELIMINAR - cantidad atipica (> 20): 2 filas
+  - id_producto en minusculas -> mayusculas: 1 filas
+  - venta de producto duplicado reasignada {'P13': 'P04'}: 28 filas
+  - ELIMINAR - id_producto no existe: 2 filas
+  - precio_unitario x10 del catalogo -> precio de catalogo: 3 filas
+    ventas con precio distinto al catalogo despues de corregir: 0
+  - venta de cliente duplicado reasignada {'C071': 'C064', 'C072': 'C004', 'C073': 'C068'}: 34 filas
+  - id_cliente vacio -> NULL (se conserva la venta): 56 filas
+VENTAS: 1515 filas al final
+
+VALIDACION SQL de las tablas limpias:
+  filas en productos                                          12  
+  filas en clientes                                           70  
+  filas en ventas                                           1515  
+  ventas sin cliente (NULL, permitido)                        56  
+  huerfanas de producto (debe ser 0)                           0  OK
+  huerfanas de cliente (debe ser 0)                            0  OK
+  cantidad <= 0 o > limite (debe ser 0)                        0  OK
+  precio_unitario <= 0 (debe ser 0)                            0  OK
+  precio distinto al catalogo (debe ser 0)                     0  OK
+  descuento fuera de 0-1 (debe ser 0)                          0  OK
+  fecha fuera del periodo (debe ser 0)                         0  OK
+  canal distinto de tienda/whatsapp/web (debe ser 0)           0  OK
+  costo o precio de producto <= 0 (debe ser 0)                 0  OK
+  violaciones de llave foranea (debe ser 0)                    0  OK
+Validacion: TODO CORRECTO
+
+RESUMEN filas antes -> despues
+  productos     13 ->    12
+  clientes      73 ->    70
+  ventas      1570 ->  1515   (excluidas: 55, ver evidencias/ventas_excluidas.csv)
+
+Motivos de exclusion:
+motivo
+fila duplicada exacta                   46
+fecha fuera del periodo (1900-01-01)     2
+cantidad 0                               2
+cantidad atipica (> 20)                  2
+id_producto no existe                    2
+cantidad negativa                        1

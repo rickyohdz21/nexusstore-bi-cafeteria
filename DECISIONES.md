@@ -58,11 +58,43 @@ Las tablas `*_raw` no se modifican: la limpieza se hace en Python y el resultado
 - **Descuento por canal**: el 15% solo aparece en **web** y el 10% solo en tienda y whatsapp. Es coherente, así que no hay que corregir nada; sirve para analizar la rentabilidad por canal.
 - **Margen del Combo desayuno (P07)**: costo 72 y precio 79, margen de **8.9%**, frente a 49–77% del resto del catálogo. No es un error de datos (el costo viene con coma, pero el valor es el mismo): es candidato a hallazgo en la Fase 6.
 
-### Resultado esperado de la limpieza
-| Tabla | Antes (raw) | Después (limpia) | Qué sale |
-|---|---|---|---|
-| productos | 13 | 12 | P13 (fusionado en P04) |
-| clientes | 73 | 70 | C071, C072, C073 (fusionados) |
-| ventas | 1570 | 1515 | 46 duplicados + 2 fechas 1900 + 3 cantidades 0/negativas + 2 cantidades atípicas + 2 productos P99 |
+## Resumen real de la limpieza: filas antes → después
 
-*(En la Fase 3 la limpieza imprimirá estos mismos conteos y se agregará el resumen real "antes → después".)*
+Resultado de `python limpieza.py` (salida completa en `evidencias/03_limpieza.txt`).
+
+| Tabla | Antes (raw) | Después (limpia) | Qué salió y por qué |
+|---|---|---|---|
+| productos | 13 | **12** | 1: P13 fusionado en P04 |
+| clientes | 73 | **70** | 3: C071, C072 y C073 fusionados en C064, C004 y C068 |
+| ventas | 1570 | **1515** | 55 en total, cada una con su motivo en `evidencias/ventas_excluidas.csv` |
+
+**Detalle de las 55 ventas excluidas**
+
+| Motivo | Filas |
+|---|---|
+| Fila duplicada exacta (V1) | 46 |
+| Fecha `1900-01-01` (V4) | 2 |
+| Cantidad 0 (V11) | 2 |
+| Cantidad negativa (V12) | 1 |
+| Cantidad atípica: 180 y 250 (V13) | 2 |
+| `id_producto` P99 inexistente (V15) | 2 |
+| **Total** | **55** |
+
+Del total de ventas raw, el 96.5% llega a la tabla limpia. Fuera de los duplicados, que no son información nueva, solo se pierden 9 filas (0.6%).
+
+**Dos conteos que cambian respecto al perfilado (y por qué es correcto)**
+- **`fecha_alta` convertidas: 9, no 10.** C071 tenía una de las fechas raras y se fusionó *antes* de convertir fechas, así que su fila ya no existía en ese paso.
+- **Ventas reasignadas de clientes duplicados: 34, no 35.** Una de las 35 (`V0647`, de C072) tenía cantidad 0 y se excluyó antes de reasignar.
+
+**Validación con SQL sobre las tablas limpias**
+
+Todas las consultas de control dan 0:
+- Ventas huérfanas de producto o de cliente.
+- Cantidad ≤ 0 o > 20.
+- Precio ≤ 0 o distinto al del catálogo.
+- Descuento fuera de 0–1.
+- Fecha fuera de nov-2025 a oct-2026.
+- Canal distinto de los 3 válidos.
+- Violaciones de llave foránea, revisadas con `PRAGMA foreign_keys = ON` y `foreign_key_check`.
+
+Quedan **56 ventas con `id_cliente` NULL**, permitidas a propósito por la decisión V18.

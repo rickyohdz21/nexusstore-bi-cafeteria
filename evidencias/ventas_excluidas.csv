@@ -1,0 +1,56 @@
+id_venta,fecha,id_cliente,id_producto,cantidad,precio_unitario,descuento,canal,motivo
+V0126,5 dic 2025,C014,P10,2,65.00,0.00,whatsapp,fila duplicada exacta
+V0139,06/12/2025,,P01,1,35.00,0.00,tienda,fila duplicada exacta
+V0152,2025-12-10,C046,P10,3,$65.00,0.00,tienda,fila duplicada exacta
+V0214,2025-12-21,C004,P06,1,38.00,0.00,whatsapp,fila duplicada exacta
+V0237,2025-12-26,C055,P01,1,35.00,0.00,Tienda,fila duplicada exacta
+V0270,02/01/2026,C048,P11,4,30.00,0.00,Tienda,fila duplicada exacta
+V0322,2026-01-12,C063,P04,1,68.00,0.00,WHATSAPP ,fila duplicada exacta
+V0327,13-01-26,C015,P10,1,$65.00,0.15,web,fila duplicada exacta
+V0329,2026-01-13,C007,P09,1,28.00,0.00,tienda,fila duplicada exacta
+V0339,2026-01-15,C013,P03,2,52.00,0.00,tienda,fila duplicada exacta
+V0351,18 ene 2026,C017,P02,1,48.00,0.00,tienda,fila duplicada exacta
+V0361,19 ene 2026,C016,P05,2,$45.00,0.00,tienda,fila duplicada exacta
+V0400,26 ene 2026,C047,P06,1,38.00,0.00,whatsapp,fila duplicada exacta
+V0422,2026-01-31,C045,P03,1,52.00,0.00,web,fila duplicada exacta
+V0449,07/02/2026,C043,P09,1,28.00,0.00,tienda,fila duplicada exacta
+V0458,09/02/2026,C031,P07,1,79.00,0.00, tienda,fila duplicada exacta
+V0463,2026-02-10,C020,P07,1,79.00,0.00,Tienda ,fila duplicada exacta
+V0480,2026-02-14,C067,P02,1,"48,00",0.00,Tienda,fila duplicada exacta
+V0515,2026-02-23,C043,P02,3,48.00,10%,Tienda,fila duplicada exacta
+V0521,2026-02-24,C016,P04,1,68.00,0.00,Tienda ,fila duplicada exacta
+V0588,2026-03-13,C042,P05,3,45.00,0.00,whatsapp,fila duplicada exacta
+V0603,2026-03-15,C029,P02,1,48.00,0.00,WhatsApp,fila duplicada exacta
+V0608,17-03-26,C039,P09,1,28.00,0.00,web ,fila duplicada exacta
+V0658,29/03/2026,C045,P06,1,$38.00,0.00,whatsapp,fila duplicada exacta
+V0659,29/03/2026,C061,P09,2,28.00,0.00,whatsapp,fila duplicada exacta
+V0692,06/04/2026,C007,P07,2,79.00,0.00,tienda,fila duplicada exacta
+V0699,2026-04-07,C065,P11,4,30.00,0.00,Tienda,fila duplicada exacta
+V0717,12/04/2026,C019,P01,5,35.00,0.10,Tienda ,fila duplicada exacta
+V0791,2026-05-02,C023,P09,2,28.00,0.00,tienda,fila duplicada exacta
+V0842,13/05/2026,C059,P05,1,45.00,10,Whatsapp,fila duplicada exacta
+V0866,18-05-26,C043,P08,2,85.00,0.00,WhatsApp,fila duplicada exacta
+V0875,20/05/2026,C054,P01,4,$35.00,0.00,Whatsapp,fila duplicada exacta
+V0891,24/05/2026,C062,P03,2,52.00,0.00,whatsapp,fila duplicada exacta
+V0966,2026-06-15,C020,P03,1,52.00,0.00,tienda,fila duplicada exacta
+V0973,18 jun 2026,C045,P07,2,79.00,0.15,web,fila duplicada exacta
+V0990,21 jun 2026,C025,P02,4,48.00,0.00,TIENDA,fila duplicada exacta
+V1047,03/07/2026,C056,P07,1,79.00,0.00,tienda,fila duplicada exacta
+V1075,2026-07-12,C016,P09,2,28.00,0.15,web,fila duplicada exacta
+V1135,28 jul 2026,C064,P03,2,52.00,0.10,Tienda ,fila duplicada exacta
+V1226,22 ago 2026,,P09,2,28.00,0.00,tienda,fila duplicada exacta
+V1239,2026-08-27,C060,P03,1,52.00,0.00,web,fila duplicada exacta
+V1406,2026-10-04,C001,P02,1,"48,00",0.15,web,fila duplicada exacta
+V1422,2026-10-09,C066,P07,3,79.00,0.00,whatsapp,fila duplicada exacta
+V1470,18/10/2026,C024,P07,1,79.00,0.00,WhatsApp,fila duplicada exacta
+V1472,2026-10-18,C042,P11,2,"30,00",0.00, tienda,fila duplicada exacta
+V1475,19/10/2026,C039,P02,1,48.00,0.00,WHATSAPP ,fila duplicada exacta
+V1399,1900-01-01 00:00:00,C035,P03,2,52.0,0.0,whatsapp,fecha fuera del periodo (1900-01-01)
+V1439,1900-01-01 00:00:00,C048,P02,1,48.0,0.0,tienda,fecha fuera del periodo (1900-01-01)
+V0374,2026-01-22 00:00:00,C030,P01,0,35.0,0.0,whatsapp,cantidad 0
+V0647,2026-03-27 00:00:00,C072,P01,0,35.0,0.0,web,cantidad 0
+V0185,2025-12-16 00:00:00,C027,P07,-2,79.0,0.0,tienda,cantidad negativa
+V0736,2026-04-18 00:00:00,C060,P01,180,35.0,0.0,whatsapp,cantidad atipica (> 20)
+V1162,2026-08-05 00:00:00,C045,P07,250,79.0,0.0,tienda,cantidad atipica (> 20)
+V0424,2026-01-31 00:00:00,C034,P99,1,28.0,0.0,tienda,id_producto no existe
+V1495,2026-10-24 00:00:00,C014,P99,1,52.0,0.0,tienda,id_producto no existe
