@@ -1,0 +1,51 @@
+Ventas limpias analizadas: 1515
+Ingreso total del ano:  $157,181.50
+Utilidad total del ano: $80,499.50
+Margen global: 51.2%
+
+=== POR VENTA (cada fila es un ticket de un producto) ===
+               n   media  mediana  minimo  maximo   rango  desv_std
+ingreso   1515.0  103.75     79.0   23.80   740.0  716.20     78.92
+utilidad  1515.0   53.13     38.0  -14.55   360.0  374.55     43.89
+
+=== INGRESO POR CATEGORIA ===
+        categoria   n  media  mediana  minimo  maximo  rango  desv_std    total  %_del_total
+        Alimentos 371 149.70     85.0   67.15   425.0 357.85     90.78 55538.40         35.3
+Bebidas calientes 578  81.36     52.0   29.75   260.0 230.25     51.71 47028.65         29.9
+    Bebidas frías 212 108.99     76.0   32.30   340.0 307.70     74.96 23106.40         14.7
+          Postres 186  91.81     65.0   25.50   260.0 234.50     67.60 17076.75         10.9
+        Panadería 147  55.26     56.0   23.80   140.0 116.20     31.06  8122.80          5.2
+           Retail  21 300.40    314.5  157.25   740.0 582.75    141.76  6308.50          4.0
+
+=== UTILIDAD POR CATEGORIA ===
+        categoria   n  media  mediana  minimo  maximo  rango  desv_std    total  %_del_total
+Bebidas calientes 578  58.64     36.0   21.75   180.0 158.25     36.73 33894.65         42.1
+    Bebidas frías 212  69.04     58.0   23.30   200.0 176.70     44.56 14636.40         18.2
+        Alimentos 371  31.98     14.0  -14.55   235.0 249.55     44.72 11866.40         14.7
+          Postres 186  62.64     44.0   17.50   172.0 154.50     44.40 11650.75         14.5
+        Panadería 147  37.20     38.0   14.80    95.0  80.20     21.04  5467.80          6.8
+           Retail  21 142.07    124.5   62.25   360.0 297.75     67.85  2983.50          3.7
+
+=== INGRESO POR CANAL ===
+   canal   n  media  mediana  minimo  maximo  rango  desv_std   total  %_del_total
+  tienda 909 104.17     79.0    25.2  740.00 714.80     77.87 94688.6         60.2
+whatsapp 370 105.71     79.0    25.2  395.00 369.80     82.54 39113.4         24.9
+     web 236  99.07     71.4    23.8  471.75 447.95     77.25 23379.5         14.9
+
+=== UTILIDAD POR CANAL ===
+   canal   n  media  mediana  minimo  maximo  rango  desv_std   total  %_del_total
+  tienda 909  53.80    40.00   -3.60  360.00  363.6     43.18 48906.6         60.8
+whatsapp 370  55.43    36.00   -3.60  200.00  203.6     46.63 20510.4         25.5
+     web 236  46.96    33.25  -14.55  186.75  201.3     41.75 11082.5         13.8
+
+=== MEDIA vs MEDIANA del ingreso por venta ===
+Media $103.75  >  mediana $79.00
+Solo el 35.4% de las ventas supera la media.
+Interpretacion: el ticket tipico (mediana) es de ~$79; la media sube a ~$104 porque
+pocas ventas grandes (varias unidades o cafe en grano) la jalan hacia arriba.
+Para hablar del cliente 'normal' conviene la mediana; para proyectar totales, la media.
+
+Ventas con utilidad NEGATIVA: 36
+producto        descuento
+Combo desayuno  0.10         15
+                0.15         21
