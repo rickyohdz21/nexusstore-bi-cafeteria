@@ -1,0 +1,185 @@
+{
+  "periodo": "nov 2025 – oct 2026",
+  "kpis": {
+    "ingreso_total": 157181.5,
+    "utilidad_total": 80499.5,
+    "margen_global": 51.2,
+    "num_ventas": 1515
+  },
+  "combo": {
+    "precio": 79.0,
+    "costo": 72.0,
+    "unidades": 501,
+    "pct_ingreso": 24.8,
+    "pct_utilidad": 3.6,
+    "ventas_a_perdida": 36,
+    "precio_propuesto": 89,
+    "ganancia_extra_anual": 5634.1,
+    "ganancia_extra_pct": 7.0,
+    "puede_perder_pct": 66.2
+  },
+  "pico": {
+    "mes": "dic 2025",
+    "ingreso": 16769.5
+  },
+  "serie": [
+    {
+      "mes": "nov 25",
+      "ingreso": 11855.55,
+      "utilidad": 5651.55,
+      "ingreso_mm3": null,
+      "es_pico": false
+    },
+    {
+      "mes": "dic 25",
+      "ingreso": 16769.5,
+      "utilidad": 9574.5,
+      "ingreso_mm3": null,
+      "es_pico": true
+    },
+    {
+      "mes": "ene 26",
+      "ingreso": 15024.75,
+      "utilidad": 7864.75,
+      "ingreso_mm3": 14549.93,
+      "es_pico": false
+    },
+    {
+      "mes": "feb 26",
+      "ingreso": 14479.75,
+      "utilidad": 6866.75,
+      "ingreso_mm3": 15424.67,
+      "es_pico": false
+    },
+    {
+      "mes": "mar 26",
+      "ingreso": 11100.8,
+      "utilidad": 5651.8,
+      "ingreso_mm3": 13535.1,
+      "es_pico": false
+    },
+    {
+      "mes": "abr 26",
+      "ingreso": 12060.3,
+      "utilidad": 6149.3,
+      "ingreso_mm3": 12546.95,
+      "es_pico": false
+    },
+    {
+      "mes": "may 26",
+      "ingreso": 12898.25,
+      "utilidad": 6584.25,
+      "ingreso_mm3": 12019.78,
+      "es_pico": false
+    },
+    {
+      "mes": "jun 26",
+      "ingreso": 11544.4,
+      "utilidad": 5742.4,
+      "ingreso_mm3": 12167.65,
+      "es_pico": false
+    },
+    {
+      "mes": "jul 26",
+      "ingreso": 13070.85,
+      "utilidad": 6172.85,
+      "ingreso_mm3": 12504.5,
+      "es_pico": false
+    },
+    {
+      "mes": "ago 26",
+      "ingreso": 10449.75,
+      "utilidad": 5582.75,
+      "ingreso_mm3": 11688.33,
+      "es_pico": false
+    },
+    {
+      "mes": "sep 26",
+      "ingreso": 14173.7,
+      "utilidad": 7809.7,
+      "ingreso_mm3": 12564.77,
+      "es_pico": false
+    },
+    {
+      "mes": "oct 26",
+      "ingreso": 13753.9,
+      "utilidad": 6848.9,
+      "ingreso_mm3": 12792.45,
+      "es_pico": false
+    }
+  ],
+  "productos": [
+    {
+      "producto": "Combo desayuno",
+      "pct_ingreso": 24.8,
+      "pct_utilidad": 3.6,
+      "margen": 7.4
+    },
+    {
+      "producto": "Sándwich de pollo",
+      "pct_ingreso": 10.6,
+      "pct_utilidad": 11.2,
+      "margen": 54.2
+    },
+    {
+      "producto": "Frappé",
+      "pct_ingreso": 10.4,
+      "pct_utilidad": 11.8,
+      "margen": 58.1
+    },
+    {
+      "producto": "Capuchino",
+      "pct_ingreso": 9.6,
+      "pct_utilidad": 13.1,
+      "margen": 70.3
+    },
+    {
+      "producto": "Café americano",
+      "pct_ingreso": 8.7,
+      "pct_utilidad": 13.1,
+      "margen": 76.8
+    },
+    {
+      "producto": "Latte",
+      "pct_ingreso": 8.0,
+      "pct_utilidad": 10.7,
+      "margen": 68.6
+    },
+    {
+      "producto": "Rebanada de pastel",
+      "pct_ingreso": 7.0,
+      "pct_utilidad": 8.9,
+      "margen": 65.6
+    },
+    {
+      "producto": "Pan de la casa",
+      "pct_ingreso": 5.2,
+      "pct_utilidad": 6.8,
+      "margen": 67.3
+    },
+    {
+      "producto": "Limonada mineral",
+      "pct_ingreso": 4.3,
+      "pct_utilidad": 6.4,
+      "margen": 75.9
+    },
+    {
+      "producto": "Café en grano 250g",
+      "pct_ingreso": 4.0,
+      "pct_utilidad": 3.7,
+      "margen": 47.3
+    },
+    {
+      "producto": "Galleta artesanal",
+      "pct_ingreso": 3.9,
+      "pct_utilidad": 5.5,
+      "margen": 72.8
+    },
+    {
+      "producto": "Té chai",
+      "pct_ingreso": 3.6,
+      "pct_utilidad": 5.2,
+      "margen": 72.9
+    }
+  ]
+}

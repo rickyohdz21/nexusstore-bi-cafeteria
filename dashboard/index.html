@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cafetería – El combo que no gana</title>
+<!-- Chart.js: unica libreria externa, version fija -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  /* Paleta: gris para el contexto, UN color (rojo) para el dato clave, azul para la tendencia */
+  :root {
+    --tinta: #1d1d1f;
+    --tinta-suave: #5f6368;
+    --fondo: #ffffff;
+    --panel: #f6f6f4;
+    --borde: #e3e3e0;
+    --clave: #b3263a;        /* rojo: solo el Combo desayuno y el mes pico */
+    --clave-claro: #d1495b;
+    --gris-claro: #c4c4c4;
+    --gris-oscuro: #6e6e6e;
+    --tendencia: #1f4e79;
+    --bueno: #1e6b3a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--fondo); color: var(--tinta);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif; line-height: 1.4;
+  }
+  main { max-width: 1100px; margin: 0 auto; padding: 28px 16px 40px; }
+  .contexto { color: var(--tinta-suave); font-size: 0.9rem; margin: 0 0 6px; }
+  h1 { font-size: clamp(1.5rem, 3.2vw, 2.2rem); margin: 0 0 8px; line-height: 1.2; }
+  h1 .clave { color: var(--clave); }
+  .subtitulo { color: var(--tinta-suave); margin: 0 0 24px; font-size: 1.05rem; }
+
+  /* KPIs */
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 28px; }
+  .kpi { background: var(--panel); border-radius: 10px; padding: 14px 16px; }
+  .kpi .etiqueta { font-size: 0.85rem; color: var(--tinta-suave); }
+  .kpi .valor { font-size: 1.8rem; font-weight: 700; margin: 2px 0; font-variant-numeric: tabular-nums; }
+  .kpi .nota { font-size: 0.85rem; color: var(--tinta-suave); }
+  .kpi.destacado { background: #fbeef0; }
+  .kpi.destacado .valor { color: var(--clave); }
+  .kpi.oportunidad .valor { color: var(--bueno); }
+
+  /* Graficas */
+  .graficas { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; }
+  @media (max-width: 820px) { .graficas { grid-template-columns: 1fr; } }
+  section.tarjeta { border: 1px solid var(--borde); border-radius: 10px; padding: 16px; }
+  h2 { font-size: 1.05rem; margin: 0 0 4px; }
+  .explica { font-size: 0.88rem; color: var(--tinta-suave); margin: 0 0 10px; }
+  .leyenda { display: flex; gap: 16px; font-size: 0.85rem; color: var(--tinta-suave); margin-bottom: 6px; flex-wrap: wrap; }
+  .muestra { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -1px; margin-right: 5px; }
+  .lienzo { position: relative; height: 360px; }
+
+  /* Recomendacion */
+  .recomendacion { margin-top: 24px; border-left: 5px solid var(--bueno); background: #eef6f0; border-radius: 6px; padding: 16px 20px; }
+  .recomendacion h2 { font-size: 1.2rem; color: var(--bueno); }
+  .recomendacion ul { margin: 8px 0 0; padding-left: 20px; }
+  .limitacion { font-size: 0.85rem; color: var(--tinta-suave); margin-top: 12px; }
+  .error { background: #fff4e5; padding: 16px; border-radius: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="contexto" id="contexto">Cafetería · cargando datos…</p>
+  <h1>El Combo desayuno es lo que más vendemos <span class="clave">y casi no nos deja ganancia</span></h1>
+  <p class="subtitulo" id="subtitulo"></p>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="graficas">
+    <section class="tarjeta">
+      <h2>Lo que entra a caja vs. lo que se gana, por producto</h2>
+      <p class="explica">Cada producto tiene dos barras: su parte del ingreso y su parte de la utilidad del año.</p>
+      <div class="leyenda">
+        <span><span class="muestra" style="background: var(--gris-claro)"></span>% del ingreso</span>
+        <span><span class="muestra" style="background: var(--gris-oscuro)"></span>% de la utilidad</span>
+        <span><span class="muestra" style="background: var(--clave)"></span>Combo desayuno</span>
+      </div>
+      <div class="lienzo"><canvas id="graficaProductos" aria-label="Porcentaje de ingreso y de utilidad por producto"></canvas></div>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Ingreso mensual y tendencia</h2>
+      <p class="explica" id="explicaSerie"></p>
+      <div class="lienzo"><canvas id="graficaSerie" aria-label="Ingreso mensual con media movil de 3 meses"></canvas></div>
+    </section>
+  </div>
+
+  <section class="recomendacion" id="recomendacion"></section>
+</main>
+
+<script>
+// ---------------------------------------------------------------- utilidades
+// Formato de dinero: 157181.5 -> "$157,182"
+function pesos(valor) {
+  return "$" + Math.round(valor).toLocaleString("es-MX");
+}
+
+// Lee un color definido en :root (asi el CSS es la unica fuente de colores)
+function color(nombre) {
+  return getComputedStyle(document.documentElement).getPropertyValue(nombre).trim();
+}
+
+// ------------------------------------------------------------ 1. leer el JSON
+fetch("datos.json")
+  .then(function (respuesta) { return respuesta.json(); })
+  .then(function (datos) { dibujar(datos); })
+  .catch(function () {
+    document.querySelector("main").innerHTML =
+      '<p class="error">No se pudo leer <b>datos.json</b>. Abre el dashboard con un servidor local: ' +
+      '<code>python -m http.server 8000</code> y entra a <code>http://localhost:8000/dashboard/</code></p>';
+  });
+
+// ------------------------------------------------------------ 2. dibujar todo
+function dibujar(datos) {
+  var k = datos.kpis;
+  var c = datos.combo;
+
+  document.getElementById("contexto").textContent =
+    "Cafetería · " + datos.periodo + " · " + k.num_ventas.toLocaleString("es-MX") + " ventas limpias";
+  document.getElementById("subtitulo").textContent =
+    "Es el producto que más ingreso genera (" + c.pct_ingreso + "%), pero solo aporta el " +
+    c.pct_utilidad + "% de la utilidad: cuesta $" + c.costo + " y se vende en $" + c.precio + ".";
+
+  // ---- KPIs (4 tarjetas)
+  document.getElementById("kpis").innerHTML =
+    tarjeta("", "Ingreso del año", pesos(k.ingreso_total), k.num_ventas.toLocaleString("es-MX") + " ventas") +
+    tarjeta("", "Utilidad del año", pesos(k.utilidad_total), "margen global de " + k.margen_global + "%") +
+    tarjeta("destacado", "Combo desayuno", c.pct_ingreso + "% → " + c.pct_utilidad + "%",
+            "del ingreso → de la utilidad · " + c.ventas_a_perdida + " ventas a pérdida") +
+    tarjeta("oportunidad", "Oportunidad al año", "+" + pesos(c.ganancia_extra_anual),
+            "+" + c.ganancia_extra_pct + "% de utilidad con el combo a $" + c.precio_propuesto);
+
+  graficaProductos(datos.productos);
+  graficaSerie(datos.serie, datos.pico);
+
+  // ---- Recomendacion final
+  document.getElementById("recomendacion").innerHTML =
+    "<h2>Recomendación: subir el Combo desayuno a $" + c.precio_propuesto + " y sacarlo de las promociones</h2>" +
+    "<ul>" +
+    "<li>Con las mismas " + c.unidades + " unidades del año, la utilidad crece <b>" + pesos(c.ganancia_extra_anual) +
+    " al año (+" + c.ganancia_extra_pct + "%)</b>.</li>" +
+    "<li>Aunque se dejaran de vender <b>" + Math.round(c.puede_perder_pct) + "% de los combos</b>, se ganaría lo mismo que hoy.</li>" +
+    "<li>Hoy, con 10% o 15% de descuento, cada combo se vende <b>por debajo de su costo</b> ($" + c.costo + ").</li>" +
+    "</ul>" +
+    '<p class="limitacion">Limitación: no sabemos cuántos clientes dejarían de comprarlo al subir el precio, ' +
+    "ni si el combo atrae clientes que compran otras cosas (los datos no traen número de ticket).</p>";
+}
+
+function tarjeta(clase, etiqueta, valor, nota) {
+  return '<div class="kpi ' + clase + '"><div class="etiqueta">' + etiqueta + '</div>' +
+         '<div class="valor">' + valor + '</div><div class="nota">' + nota + "</div></div>";
+}
+
+// --------------------------------------- 3. grafica del hallazgo (barras)
+function graficaProductos(productos) {
+  var nombres = productos.map(function (p) { return p.producto; });
+  var esCombo = function (p) { return p.producto === "Combo desayuno"; };
+
+  new Chart(document.getElementById("graficaProductos"), {
+    type: "bar",
+    data: {
+      labels: nombres,
+      datasets: [
+        {
+          label: "% del ingreso",
+          data: productos.map(function (p) { return p.pct_ingreso; }),
+          // Combo en rojo claro, el resto en gris claro
+          backgroundColor: productos.map(function (p) { return esCombo(p) ? color("--clave-claro") : color("--gris-claro"); }),
+          borderRadius: 3
+        },
+        {
+          label: "% de la utilidad",
+          data: productos.map(function (p) { return p.pct_utilidad; }),
+          backgroundColor: productos.map(function (p) { return esCombo(p) ? color("--clave") : color("--gris-oscuro"); }),
+          borderRadius: 3
+        }
+      ]
+    },
+    options: {
+      indexAxis: "y",                       // barras horizontales: nombres legibles
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },         // usamos la leyenda HTML de arriba
+        tooltip: {
+          callbacks: {
+            label: function (ctx) { return ctx.dataset.label + ": " + ctx.parsed.x + "%"; },
+            afterBody: function (items) { return "Margen: " + productos[items[0].dataIndex].margen + "%"; }
+          }
+        }
+      },
+      scales: {
+        x: { grid: { color: "#eeeeee" }, ticks: { callback: function (v) { return v + "%"; } } },
+        y: { grid: { display: false },
+             ticks: { color: function (ctx) { return ctx.index === 0 ? color("--clave") : color("--tinta"); },
+                      font: function (ctx) { return { weight: ctx.index === 0 ? "bold" : "normal" }; } } }
+      }
+    }
+  });
+}
+
+// ------------------------------------------ 4. serie mensual (lineas)
+function graficaSerie(serie, pico) {
+  var iPico = serie.findIndex(function (m) { return m.es_pico; });
+  document.getElementById("explicaSerie").textContent =
+    "Mes pico: " + pico.mes + " con " + pesos(pico.ingreso) + ". La línea azul es la media móvil de 3 meses.";
+
+  // Plugin propio muy pequeno: escribe el texto del mes pico junto a su punto
+  var etiquetaPico = {
+    id: "etiquetaPico",
+    afterDatasetsDraw: function (chart) {
+      var punto = chart.getDatasetMeta(0).data[iPico];
+      var ctx = chart.ctx;
+      ctx.save();
+      ctx.fillStyle = color("--clave");
+      ctx.font = "bold 12px Segoe UI, sans-serif";
+      ctx.fillText("Pico: " + pesos(pico.ingreso), punto.x + 10, punto.y - 6);
+      ctx.restore();
+    }
+  };
+
+  new Chart(document.getElementById("graficaSerie"), {
+    type: "line",
+    data: {
+      labels: serie.map(function (m) { return m.mes; }),
+      datasets: [
+        {
+          label: "Ingreso mensual",
+          data: serie.map(function (m) { return m.ingreso; }),
+          borderColor: color("--gris-claro"),
+          borderWidth: 2,
+          // el punto del mes pico es mas grande y rojo; los demas grises
+          pointBackgroundColor: serie.map(function (m) { return m.es_pico ? color("--clave") : color("--gris-oscuro"); }),
+          pointBorderColor: "#ffffff",
+          pointRadius: serie.map(function (m) { return m.es_pico ? 8 : 4; })
+        },
+        {
+          label: "Media móvil 3 meses",
+          data: serie.map(function (m) { return m.ingreso_mm3; }),
+          borderColor: color("--tendencia"),
+          borderWidth: 3,
+          pointRadius: 0,
+          spanGaps: false
+        }
+      ]
+    },
+    plugins: [etiquetaPico],
+    options: {
+      maintainAspectRatio: false,
+      interaction: { mode: "index", intersect: false },   // tooltip por mes
+      plugins: {
+        legend: { position: "bottom", labels: { boxWidth: 12, usePointStyle: false } },
+        tooltip: { callbacks: { label: function (ctx) {
+          return ctx.parsed.y === null ? null : ctx.dataset.label + ": " + pesos(ctx.parsed.y);
+        } } }
+      },
+      scales: {
+        y: { beginAtZero: true, grid: { color: "#eeeeee" },
+             ticks: { callback: function (v) { return pesos(v); } } },
+        x: { grid: { display: false } }
+      }
+    }
+  });
+}
+</script>
+</body>
+</html>
