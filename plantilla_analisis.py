@@ -12,7 +12,7 @@ import pandas as pd
 
 # ---------------------------------------------------------------- configuracion
 MODO = "csv"                  # "csv" | "sqlite" | "mysql"
-CARPETA_CSV = "datos_demo"    # cambia a "datos" cuando tengas TUS datos
+CARPETA_CSV = "datos"         # mis datos reales (Cafeteria)
 ARCHIVO_SQLITE = "nexusstore.db"
 MYSQL = dict(host="127.0.0.1", user="root", password="", database="nexusstore")
 

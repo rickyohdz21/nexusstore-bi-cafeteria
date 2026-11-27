@@ -1,0 +1,149 @@
+
+===== productos: 13 filas x 5 columnas =====
+Filas duplicadas exactas: 0
+Valores vacios por columna:
+id_producto    0
+nombre         0
+categoria      0
+costo          0
+precio         0
+
+Valores unicos de 'categoria' (9):
+categoria
+Bebidas calientes    4
+Bebidas frías        2
+ Bebidas frías       1
+Alimentos            1
+Alimentos            1
+Panadería            1
+postres              1
+POSTRES              1
+Retail               1
+
+Valores unicos de 'costo' (10):
+costo
+8.00     2
+28.00    2
+9.00     2
+14.00    1
+16.00    1
+12.00    1
+72,00    1
+38.00    1
+22.00    1
+95.00    1
+
+Valores unicos de 'precio' (12):
+precio
+68.00      2
+35.00      1
+48.00      1
+52.00      1
+45.00      1
+38.00      1
+79.00      1
+85.00      1
+28.00      1
+65.00      1
+30.00      1
+$185.00    1
+
+===== clientes: 73 filas x 5 columnas =====
+Filas duplicadas exactas: 0
+Valores vacios por columna:
+id_cliente    0
+nombre        0
+ciudad        0
+email         3
+fecha_alta    0
+
+Valores unicos de 'ciudad' (13):
+ciudad
+Celaya              35
+Salamanca            9
+Querétaro            8
+Irapuato             5
+León                 4
+irapuato             3
+querétaro            2
+Apaseo el Grande     2
+apaseo el grande     1
+salamanca            1
+Celaya, Gto.         1
+CELAYA               1
+Celaya Gto           1
+
+===== ventas: 1570 filas x 8 columnas =====
+Filas duplicadas exactas: 46
+Valores vacios por columna:
+id_venta            0
+fecha               0
+id_cliente         58
+id_producto         0
+cantidad            0
+precio_unitario     0
+descuento          67
+canal               0
+
+Valores unicos de 'id_producto' (15):
+id_producto
+P07    279
+P01    223
+P02    164
+P09    154
+P03    145
+P11    109
+P08    101
+P04     98
+P06     91
+P10     83
+P05     71
+P13     28
+P12     21
+P99      2
+p07      1
+
+Valores unicos de 'cantidad' (9):
+cantidad
+1      764
+2      414
+3      197
+4      117
+5       73
+0        2
+-2       1
+180      1
+250      1
+
+Valores unicos de 'descuento' (8):
+descuento
+0.00    1283
+0.15      89
+          67
+0.10      62
+15%       23
+10%       19
+15        16
+10        11
+
+Valores unicos de 'canal' (14):
+canal
+tienda       604
+whatsapp     246
+web          153
+Tienda       108
+TIENDA        85
+ tienda       71
+Tienda        70
+WHATSAPP      40
+WEB           38
+Whatsapp      35
+WhatsApp      34
+whats app     33
+web           29
+Web           24
+
+Resumen de ventas (cuando completes TODO 4.1): {}
+Serie mensual (cuando completes TODO 5.1): None
+
+Plantilla ejecutada. Ve completando los TODO.

@@ -1,0 +1,230 @@
+
+======================================================================
+PRODUCTOS (13 filas)
+======================================================================
+id_producto             nombre         categoria costo  precio
+        P01     Café americano Bebidas calientes  8.00   35.00
+        P02          Capuchino Bebidas calientes 14.00   48.00
+        P03              Latte Bebidas calientes 16.00   52.00
+        P04             Frappé     Bebidas frías 28.00   68.00
+        P05            Té chai Bebidas calientes 12.00   45.00
+        P06   Limonada mineral     Bebidas frías  9.00   38.00
+        P07     Combo desayuno         Alimentos 72,00   79.00
+        P08  Sándwich de pollo        Alimentos  38.00   85.00
+        P09     Pan de la casa         Panadería  9.00   28.00
+        P10 Rebanada de pastel           postres 22.00   65.00
+        P11  Galleta artesanal           POSTRES  8.00   30.00
+        P12 Café en grano 250g            Retail 95.00 $185.00
+        P13            FRAPPÉ      Bebidas frías 28.00   68.00
+
+Categorias tal cual vienen (repr muestra los espacios):
+categoria
+'Bebidas calientes'    4
+'Bebidas frías'        2
+' Bebidas frías'       1
+'Alimentos'            1
+'Alimentos '           1
+'Panadería'            1
+'postres'              1
+'POSTRES'              1
+'Retail'               1
+
+Costo/precio que NO tienen formato 99.99:
+  costo: [['P07', '72,00']]
+  precio: [['P12', '$185.00']]
+
+Productos con el mismo nombre (otro id):
+id_producto  nombre     categoria costo precio
+        P04  Frappé Bebidas frías 28.00  68.00
+        P13 FRAPPÉ  Bebidas frías 28.00  68.00
+
+Margen % de catalogo por producto:
+ id             nombre  margen_%
+P01     Café americano      77.1
+P02          Capuchino      70.8
+P03              Latte      69.2
+P04             Frappé      58.8
+P05            Té chai      73.3
+P06   Limonada mineral      76.3
+P07     Combo desayuno       8.9
+P08  Sándwich de pollo      55.3
+P09     Pan de la casa      67.9
+P10 Rebanada de pastel      66.2
+P11  Galleta artesanal      73.3
+P12 Café en grano 250g      48.6
+P13            FRAPPÉ       58.8
+
+======================================================================
+CLIENTES (73 filas)
+======================================================================
+Ciudades tal cual vienen:
+ciudad
+Celaya              35
+Salamanca            9
+Querétaro            8
+Irapuato             5
+León                 4
+irapuato             3
+querétaro            2
+Apaseo el Grande     2
+apaseo el grande     1
+salamanca            1
+Celaya, Gto.         1
+CELAYA               1
+Celaya Gto           1
+
+Nombres con espacios extra o mayusculas mal: 8
+id_cliente                      nombre
+      C005       PAOLA VÁZQUEZ JIMÉNEZ
+      C011       carlos gonzález reyes
+      C050   Fernanda Morales Castillo
+      C068          PABLO FLORES ORTIZ
+      C070       María López Vázquez  
+      C071            Jose  Lopez Diaz
+      C072   Paola  Rodriguez Castillo
+      C073         Pablo  Flores Ortiz
+
+Emails vacios: 3 -> ['C036', 'C049', 'C057']
+Emails invalidos: 3
+id_cliente                         email
+      C039 raul.castillo15@@yahoo.com.mx
+      C043   carlos.ramirez3@outlook.con
+      C061  gabriela.flores19hotmail.com
+
+Emails repetidos (misma persona con dos ids): 6 filas
+id_cliente                    nombre                         email fecha_alta
+      C064           José López Díaz        jose.lopez44@gmail.com 12/02/2025
+      C071          Jose  Lopez Diaz        jose.lopez44@gmail.com 12/02/2025
+      C068        PABLO FLORES ORTIZ   pablo.flores57@yahoo.com.mx 2024-01-13
+      C073       Pablo  Flores Ortiz   pablo.flores57@yahoo.com.mx 2024-01-13
+      C004  Paola Rodríguez Castillo paola.rodriguez5@yahoo.com.mx 2024-07-16
+      C072 Paola  Rodriguez Castillo paola.rodriguez5@yahoo.com.mx 2024-07-16
+
+Formatos de fecha_alta:
+fecha_alta
+9999-99-99    63
+99/99/9999     7
+9 a 9999       2
+99-99-99       1
+id_cliente fecha_alta
+      C016 20/06/2024
+      C022 02/09/2024
+      C031 09/09/2024
+      C042 18/06/2024
+      C046   15-03-24
+      C056 6 sep 2024
+      C064 12/02/2025
+      C066 26/07/2025
+      C070 1 ago 2024
+      C071 12/02/2025
+
+======================================================================
+VENTAS (1570 filas)
+======================================================================
+Filas duplicadas exactas (copia sobrante): 46
+id_venta repetidos: 46
+id repetidos con contenido distinto: 0
+
+>>> Filas despues de quitar duplicados: 1524 (los conteos siguientes son sobre estas)
+
+Formatos de fecha:
+fecha
+9999-99-99    1063
+99/99/9999     229
+99-99-99       113
+99 a 9999       90
+9 a 9999        29
+En dd/mm/aaaa: primer numero > 12 en 136 filas, segundo numero > 12 en 0 -> confirma DIA/MES
+
+Fechas fuera del periodo nov-2025 a oct-2026:
+id_venta      fecha id_cliente id_producto cantidad precio_unitario descuento    canal
+   V0865 2027-05-16       C023         P03        1           52.00      0.00   tienda
+   V1170 2027-08-07       C034         P03        1           52.00      0.00   tienda
+   V1399 1900-01-01       C035         P03        2           52.00      0.00 whatsapp
+   V1439 1900-01-01       C048         P02        1           48.00      0.00   tienda
+Vecinas por id (las ventas estan en orden cronologico):
+  V0865: vecinas [['V0864', '2026-05-16'], ['V0866', '18-05-26']]
+  V1170: vecinas [['V1169', '07/08/2026'], ['V1171', '2026-08-07']]
+  V1399: vecinas [['V1398', '2026-10-03'], ['V1400', '3 oct 2026']]
+  V1439: vecinas [['V1438', '2026-10-11'], ['V1440', '2026-10-12']]
+
+precio_unitario con '$': 118
+precio_unitario con coma decimal: 78
+
+precio_unitario / precio_catalogo:
+1.0     1519
+10.0       3
+NaN        2
+id_venta id_producto precio_unitario
+   V0001         P09          280.00
+   V0984         P02          480.00
+   V1164         P01          350.00
+
+Formatos de descuento:
+descuento
+'0.00'    1245
+'0.15'      85
+''          67
+'0.10'      60
+'15%'       23
+'10%'       18
+'15'        16
+'10'        10
+
+Descuento por canal (canal ya normalizado solo para esta tabla):
+canal      tienda  web  whatsapp
+descuento                       
+               51    6        10
+0.00          816  107       322
+0.10           32    0        28
+0.15            0   85         0
+10              4    0         6
+10%            11    0         7
+15              0   16         0
+15%             0   23         0
+
+Variantes de canal (repr muestra espacios):
+canal
+'tienda'       592
+'whatsapp'     238
+'web'          147
+'Tienda '      104
+'TIENDA'        84
+' tienda'       69
+'Tienda'        65
+'WEB'           38
+'WHATSAPP '     38
+'Whatsapp'      33
+'whats app'     33
+'WhatsApp'      31
+'web '          28
+'Web'           24
+
+Cantidades:
+cantidad
+-2        1
+ 0        2
+ 1      740
+ 2      401
+ 3      193
+ 4      113
+ 5       72
+ 180      1
+ 250      1
+id_venta      fecha id_cliente id_producto cantidad precio_unitario descuento    canal
+   V0185 2025-12-16       C027         P07       -2           79.00      0.00   tienda
+   V0374 2026-01-22       C030         P01        0           35.00      0.00 whatsapp
+   V0647 2026-03-27       C072         P01        0           35.00      0.00      web
+   V0736 2026-04-18       C060         P01      180           35.00      0.00 whatsapp
+   V1162 2026-08-05       C045         P07      250           79.00      0.00   tienda
+
+id_cliente vacio: 56  | por canal: {'tienda': 39, 'whatsapp': 12, 'web': 5}
+id_cliente que no existe en clientes: 0
+Ventas a los ids duplicados C071/C072/C073: 35
+
+id_producto que no existe tal cual: 3
+id_venta      fecha id_cliente id_producto cantidad precio_unitario descuento    canal
+   V0424 2026-01-31       C034         P99        1           28.00      0.00   tienda
+   V0790 2026-05-02       C023         p07        2           79.00      0.00 whatsapp
+   V1495 2026-10-24       C014         P99        1           52.00      0.00   tienda
+Ventas al producto duplicado P13: 28
