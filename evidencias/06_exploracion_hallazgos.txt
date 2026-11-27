@@ -1,0 +1,121 @@
+
+===========================================================================
+A/B. POR PRODUCTO: unidades, ingreso, utilidad, margen y participaciones
+===========================================================================
+                    ventas  unidades  ingreso  utilidad  margen_%  %_unidades  %_ingreso  %_utilidad  brecha_pp
+producto                                                                                                       
+Combo desayuno         271       501  38954.9    2882.9       7.4        17.1       24.8         3.6      -21.2
+Sándwich de pollo      100       200  16583.5    8983.5      54.2         6.8       10.6        11.2        0.6
+Frappé                 124       244  16323.4    9491.4      58.1         8.3       10.4        11.8        1.4
+Capuchino              156       319  15028.8   10562.8      70.3        10.9        9.6        13.1        3.6
+Café americano         216       398  13730.5   10546.5      76.8        13.6        8.7        13.1        4.4
+Latte                  138       246  12547.6    8611.6      68.6         8.4        8.0        10.7        2.7
+Rebanada de pastel      80       171  10949.2    7187.2      65.6         5.8        7.0         8.9        2.0
+Pan de la casa         147       295   8122.8    5467.8      67.3        10.1        5.2         6.8        1.6
+Limonada mineral        88       182   6783.0    5145.0      75.9         6.2        4.3         6.4        2.1
+Café en grano 250g      21        35   6308.5    2983.5      47.3         1.2        4.0         3.7       -0.3
+Galleta artesanal      106       208   6127.5    4463.5      72.8         7.1        3.9         5.5        1.6
+Té chai                 68       129   5721.8    4173.8      72.9         4.4        3.6         5.2        1.5
+
+Utilidad promedio por UNIDAD vendida:
+producto
+Combo desayuno         5.75
+Pan de la casa        18.53
+Galleta artesanal     21.46
+Café americano        26.50
+Limonada mineral      28.27
+Té chai               32.36
+Capuchino             33.11
+Latte                 35.01
+Frappé                38.90
+Rebanada de pastel    42.03
+Sándwich de pollo     44.92
+Café en grano 250g    85.24
+
+===========================================================================
+C. RENTABILIDAD POR CANAL
+===========================================================================
+          ventas  ingreso_sin_desc  descuento  ingreso  utilidad  con_descuento  margen_%  desc_%_del_bruto
+canal                                                                                                      
+tienda       909             95162      473.4  94688.6   48906.6            5.2      51.6               0.5
+web          236             25157     1777.5  23379.5   11082.5           52.5      47.4               7.1
+whatsapp     370             39697      583.6  39113.4   20510.4           11.1      52.4               1.5
+
+% de ventas de Combo desayuno por canal:
+canal
+tienda      18.3
+web         18.6
+whatsapp    16.5
+
+===========================================================================
+D. DESCUENTOS QUE SE COMEN EL MARGEN
+===========================================================================
+Total regalado en descuentos en el ano: $2,834.50
+Utilidad total del ano:                  $80,499.50
+
+Combo desayuno por nivel de descuento:
+           ventas  utilidad  descuento_dado
+descuento                                  
+0.00          235    3066.0             0.0
+0.10           15     -27.9           244.9
+0.15           21    -155.2           379.2
+
+Descuento como % del margen bruto de cada producto (precio - costo) / precio:
+                    precio_unitario  costo  margen_lista_%  margen_con_10%  margen_con_15%
+producto                                                                                  
+Combo desayuno                   79     72             8.9            -1.3            -7.2
+Café en grano 250g              185     95            48.6            42.9            39.6
+Sándwich de pollo                85     38            55.3            50.3            47.4
+Frappé                           68     28            58.8            54.2            51.6
+Rebanada de pastel               65     22            66.2            62.4            60.2
+Pan de la casa                   28      9            67.9            64.3            62.2
+Latte                            52     16            69.2            65.8            63.8
+Capuchino                        48     14            70.8            67.6            65.7
+Galleta artesanal                30      8            73.3            70.4            68.6
+Té chai                          45     12            73.3            70.4            68.6
+Limonada mineral                 38      9            76.3            73.7            72.1
+Café americano                   35      8            77.1            74.6            73.1
+
+===========================================================================
+E. GEMA OCULTA: poco volumen, mucho margen
+===========================================================================
+Mediana de unidades: 226.0, mediana de margen: 67.9%
+                   unidades  margen_%  %_ingreso  %_utilidad  brecha_pp
+producto                                                               
+Limonada mineral        182      75.9        4.3         6.4        2.1
+Galleta artesanal       208      72.8        3.9         5.5        1.6
+Té chai                 129      72.9        3.6         5.2        1.5
+
+===========================================================================
+F. ESTACIONALIDAD por categoria (% del ingreso de cada mes)
+===========================================================================
+categoria  Alimentos  Bebidas calientes  Bebidas frías  Panadería  Postres  Retail
+mes                                                                               
+2025-11         45.5               24.4           14.2        6.8      7.6     1.6
+2025-12         22.0               33.4           16.4        4.2     19.0     5.0
+2026-01         33.0               34.1           13.0        4.5     14.3     1.0
+2026-02         44.8               20.2           11.8        2.6     11.7     8.9
+2026-03         35.3               34.1           14.8        7.1      7.0     1.7
+2026-04         36.5               22.1           18.5        3.4     13.7     5.7
+2026-05         36.1               32.0           15.0        5.4      8.6     2.9
+2026-06         33.9               30.8           18.8        5.6      7.7     3.2
+2026-07         39.8               28.9           14.8        5.0      5.9     5.7
+2026-08         28.8               39.0           11.2        7.5     10.0     3.5
+2026-09         30.0               30.7           17.1        3.9     10.5     7.8
+2026-10         41.0               30.3           10.9        7.4     10.3     NaN
+
+Bebidas frias vs calientes, ingreso por mes:
+categoria  Bebidas calientes  Bebidas frías
+mes                                        
+2025-11               2888.0         1685.0
+2025-12               5599.0         2750.0
+2026-01               5129.0         1946.0
+2026-02               2919.0         1705.0
+2026-03               3781.0         1648.0
+2026-04               2668.0         2234.0
+2026-05               4126.0         1936.0
+2026-06               3554.0         2168.0
+2026-07               3772.0         1941.0
+2026-08               4072.0         1168.0
+2026-09               4356.0         2422.0
+2026-10               4164.0         1503.0
