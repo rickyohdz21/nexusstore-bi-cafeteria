@@ -1,6 +1,6 @@
 # NexusStore BI — Cafetería
 
-Proyecto final individual: limpieza, análisis y hallazgo sobre un año de ventas de una cafetería (nov 2025 – oct 2026).
+Proyecto Final de Visualización de Datos (individual): limpieza, análisis y hallazgo sobre un año de ventas de una cafetería (nov 2025 – oct 2026).
 
 > **Hallazgo:** el Combo desayuno es lo que más vende (24.8% del ingreso) y lo que menos gana (3.6% de la utilidad). Si se sube a $89 y se saca de las promociones, la utilidad anual crece unos $5,600 (+7%).
 
